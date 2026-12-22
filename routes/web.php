@@ -35,4 +35,9 @@ Route::get('/lien-ket', function () {
 // Trang liên hệ: thêm ở nhánh feature/trang-lien-he (Bài tập 6)
 Route::get('/lien-he', function () {
     return 'Liên hệ: Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội - Email: cntt@hactech.edu.vn';
-    })->name('lienhe');
+})->name('lienhe');
+ 
+// Xem đơn vị theo mã viết hoa, ví dụ /don-vi/KTPM: xử lý Issue #2 (Bài tập 7)
+Route::get('/don-vi/{ma}', function ($ma) {
+    return 'Thông tin đơn vị có mã: ' . $ma;
+})->where('ma', '[A-Z]+')->name('donvi.ma');
